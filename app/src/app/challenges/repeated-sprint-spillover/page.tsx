@@ -22,10 +22,12 @@ const interventions = [
   {
     title: "Reduce Sprint Scope",
     summary: "Select less work and protect the sprint goal before increasing commitments.",
+    href: "/interventions/reduce-sprint-scope",
   },
   {
     title: "Split Work into Smaller Outcomes",
     summary: "Break large items into smaller pieces that can deliver useful value independently.",
+    href: "#",
   },
 ];
 
@@ -119,9 +121,9 @@ export default function SprintSpilloverPage() {
                     <p className="mt-2 text-sm leading-6 text-slate-400">
                       {intervention.summary}
                     </p>
-                    <button className="mt-4 text-sm font-semibold text-emerald-400">
+                    <a href={intervention.href} className="mt-4 inline-block text-sm font-semibold text-emerald-400 hover:text-emerald-300">
                       View intervention →
-                    </button>
+                    </a>
                   </article>
                 ))}
               </div>
@@ -136,3 +138,4 @@ export default function SprintSpilloverPage() {
     </main>
   );
 }
+
