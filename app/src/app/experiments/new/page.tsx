@@ -1,13 +1,81 @@
-﻿"use client";
+"use client";
 
-import { FormEvent, useState } from "react";
+import { FormEvent, useEffect, useState } from "react";
+
+type Intervention = {
+  title: string;
+  slug: string;
+  summary: string;
+  expected_outcomes: string[];
+};
 
 export default function NewExperimentPage() {
   const [submitted, setSubmitted] = useState(false);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+  const [intervention, setIntervention] = useState<Intervention | null>(null);
+
+  useEffect(() => {
+    async function loadIntervention() {
+      const params = new URLSearchParams(window.location.search);
+      const slug = params.get("intervention");
+
+      if (!slug) {
+        setError("No intervention was selected.");
+        setLoading(false);
+        return;
+      }
+
+      const response = await fetch(`/api/interventions/${slug}`);
+
+      if (!response.ok) {
+        setError("The selected intervention could not be loaded.");
+        setLoading(false);
+        return;
+      }
+
+      const data = (await response.json()) as Intervention;
+      setIntervention(data);
+      setLoading(false);
+    }
+
+    loadIntervention();
+  }, []);
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setSubmitted(true);
+  }
+
+  if (loading) {
+    return (
+      <main className="min-h-screen bg-slate-950 px-6 py-10 text-slate-100 sm:px-10">
+        <div className="mx-auto max-w-3xl">
+          <div className="rounded-2xl border border-slate-800 bg-slate-900 p-8">
+            <p className="text-slate-400">Loading intervention...</p>
+          </div>
+        </div>
+      </main>
+    );
+  }
+
+  if (error || !intervention) {
+    return (
+      <main className="min-h-screen bg-slate-950 px-6 py-10 text-slate-100 sm:px-10">
+        <div className="mx-auto max-w-3xl">
+          <div className="rounded-2xl border border-red-500/30 bg-red-500/10 p-8">
+            <h1 className="text-2xl font-bold text-red-200">Experiment setup unavailable</h1>
+            <p className="mt-3 text-red-200/80">{error}</p>
+            <a
+              href="/challenges"
+              className="mt-6 inline-block text-sm font-semibold text-emerald-400 hover:text-emerald-300"
+            >
+              Return to Quest Board
+            </a>
+          </div>
+        </div>
+      </main>
+    );
   }
 
   if (submitted) {
@@ -20,10 +88,10 @@ export default function NewExperimentPage() {
             </p>
             <h1 className="mt-3 text-3xl font-bold">Your experiment is ready</h1>
             <p className="mt-4 leading-7 text-slate-300">
-              Rogue has captured the plan in this demonstration. Database storage will be added in a later checkpoint.
+              Rogue captured this demonstration plan for {intervention.title}. Permanent database storage comes next.
             </p>
             <a
-              href="/interventions/reduce-sprint-scope"
+              href={`/interventions/${intervention.slug}`}
               className="mt-6 inline-block rounded-xl bg-emerald-500 px-5 py-3 font-semibold text-slate-950 hover:bg-emerald-400"
             >
               Return to intervention
@@ -38,10 +106,10 @@ export default function NewExperimentPage() {
     <main className="min-h-screen bg-slate-950 px-6 py-10 text-slate-100 sm:px-10">
       <div className="mx-auto max-w-3xl">
         <a
-          href="/interventions/reduce-sprint-scope"
+          href={`/interventions/${intervention.slug}`}
           className="text-sm font-semibold text-emerald-400 hover:text-emerald-300"
         >
-          ← Back to Reduce Sprint Scope
+          ← Back to {intervention.title}
         </a>
 
         <header className="mt-8">
@@ -49,10 +117,10 @@ export default function NewExperimentPage() {
             New Experiment
           </p>
           <h1 className="mt-3 text-4xl font-bold tracking-tight">
-            Test Reduce Sprint Scope
+            Test {intervention.title}
           </h1>
           <p className="mt-4 text-lg leading-8 text-slate-400">
-            Record what you plan to try, what you expect to change, and when you will review the evidence.
+            {intervention.summary}
           </p>
         </header>
 
@@ -74,26 +142,13 @@ export default function NewExperimentPage() {
           </div>
 
           <div>
-            <label htmlFor="challenge" className="block text-sm font-semibold text-slate-200">
-              Challenge
-            </label>
-            <input
-              id="challenge"
-              name="challenge"
-              value="Repeated Sprint Spillover"
-              readOnly
-              className="mt-2 w-full rounded-xl border border-slate-800 bg-slate-950 px-4 py-3 text-slate-400"
-            />
-          </div>
-
-          <div>
             <label htmlFor="intervention" className="block text-sm font-semibold text-slate-200">
               Intervention
             </label>
             <input
               id="intervention"
               name="intervention"
-              value="Reduce Sprint Scope"
+              value={intervention.title}
               readOnly
               className="mt-2 w-full rounded-xl border border-slate-800 bg-slate-950 px-4 py-3 text-slate-400"
             />
@@ -108,8 +163,8 @@ export default function NewExperimentPage() {
               name="hypothesis"
               required
               rows={4}
-              defaultValue="If we select less work around one clear sprint goal, then we will finish a larger percentage of what we start."
-              className="mt-2 w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 leading-7 text-slate-100 outline-none focus:border-emerald-500"
+              placeholder="If we try this intervention, then what observable change do we expect?"
+              className="mt-2 w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 leading-7 text-slate-100 outline-none placeholder:text-slate-600 focus:border-emerald-500"
             />
           </div>
 
@@ -122,8 +177,8 @@ export default function NewExperimentPage() {
               name="outcome"
               required
               rows={3}
-              placeholder="What observable change do you expect?"
-              className="mt-2 w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 leading-7 text-slate-100 outline-none placeholder:text-slate-600 focus:border-emerald-500"
+              defaultValue={intervention.expected_outcomes[0] ?? ""}
+              className="mt-2 w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 leading-7 text-slate-100 outline-none focus:border-emerald-500"
             />
           </div>
 
@@ -157,7 +212,7 @@ export default function NewExperimentPage() {
 
           <div className="rounded-xl border border-amber-500/20 bg-amber-500/5 p-4">
             <p className="text-sm leading-6 text-amber-200">
-              This form currently demonstrates the workflow. It does not save data permanently yet.
+              This still demonstrates the workflow only. Permanent saving will be added in the next database checkpoint.
             </p>
           </div>
 
