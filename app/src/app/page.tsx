@@ -1,4 +1,4 @@
-const challenges = [
+﻿const challenges = [
   {
     title: "Repeated Sprint Spillover",
     slug: "repeated-sprint-spillover",
@@ -35,7 +35,7 @@ const navigation = [
   {
     name: "Armory",
     description: "Interventions and workshops",
-    href: "/interventions/reduce-sprint-scope",
+    href: "/interventions",
     active: false,
   },
   {
@@ -157,7 +157,7 @@ export default function Home() {
                     href={`/challenges/${challenge.slug}`}
                     className="mt-6 inline-block text-sm font-semibold text-emerald-400 hover:text-emerald-300"
                   >
-                    Investigate challenge →
+                    Investigate challenge â†’
                   </a>
                 </article>
               ))}
@@ -179,7 +179,7 @@ export default function Home() {
               href="/challenges"
               className="mt-5 inline-block text-sm font-semibold text-emerald-400 hover:text-emerald-300"
             >
-              Choose a challenge →
+              Choose a challenge â†’
             </a>
           </section>
         </section>
@@ -187,3 +187,4 @@ export default function Home() {
     </main>
   );
 }
+
