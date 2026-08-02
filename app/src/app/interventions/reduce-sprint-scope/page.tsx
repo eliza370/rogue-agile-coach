@@ -144,9 +144,9 @@ export default function ReduceSprintScopePage() {
                 </p>
               </div>
 
-              <button className="mt-6 w-full rounded-xl bg-emerald-500 px-4 py-3 font-semibold text-slate-950 hover:bg-emerald-400">
+              <a href="/experiments/new" className="mt-6 block w-full rounded-xl bg-emerald-500 px-4 py-3 text-center font-semibold text-slate-950 hover:bg-emerald-400">
                 Start an Experiment
-              </button>
+              </a>
             </div>
           </aside>
         </div>
@@ -154,3 +154,4 @@ export default function ReduceSprintScopePage() {
     </main>
   );
 }
+
