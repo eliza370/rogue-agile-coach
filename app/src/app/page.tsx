@@ -1,65 +1,142 @@
-import Image from "next/image";
+﻿const challenges = [
+  {
+    title: "Repeated Sprint Spillover",
+    summary: "Planned work repeatedly remains unfinished at the end of a sprint.",
+    tag: "Delivery",
+  },
+  {
+    title: "Ineffective Backlog Refinement",
+    summary: "Work enters delivery without enough shared understanding or clarity.",
+    tag: "Planning",
+  },
+  {
+    title: "Unclear Priorities",
+    summary: "The team receives competing signals about what matters most.",
+    tag: "Product",
+  },
+];
+
+const navigation = [
+  { name: "Dashboard", description: "Your coaching overview" },
+  { name: "Quest Board", description: "Team challenges" },
+  { name: "Armory", description: "Interventions and workshops" },
+  { name: "Experiments", description: "Track improvement attempts" },
+  { name: "Teams", description: "Team workspaces" },
+];
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+    <main className="min-h-screen bg-slate-950 text-slate-100">
+      <div className="mx-auto flex min-h-screen max-w-7xl">
+        <aside className="hidden w-72 border-r border-slate-800 bg-slate-900/60 p-6 lg:block">
+          <div className="mb-10">
+            <p className="text-sm font-semibold uppercase tracking-[0.3em] text-emerald-400">
+              Rogue
+            </p>
+            <h1 className="mt-2 text-2xl font-bold">Agile Coaching Command Center</h1>
+            <p className="mt-3 text-sm leading-6 text-slate-400">
+              Recognize challenges, choose interventions, and learn from experiments.
+            </p>
+          </div>
+
+          <nav className="space-y-2">
+            {navigation.map((item, index) => (
+              <button
+                key={item.name}
+                className={`w-full rounded-xl px-4 py-3 text-left transition ${
+                  index === 0
+                    ? "bg-emerald-500/15 text-emerald-300"
+                    : "text-slate-300 hover:bg-slate-800"
+                }`}
+              >
+                <span className="block font-medium">{item.name}</span>
+                <span className="mt-1 block text-xs text-slate-500">
+                  {item.description}
+                </span>
+              </button>
+            ))}
+          </nav>
+        </aside>
+
+        <section className="flex-1 p-6 sm:p-10">
+          <header className="mb-10 flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <p className="text-sm font-medium text-emerald-400">Dashboard</p>
+              <h2 className="mt-1 text-3xl font-bold tracking-tight sm:text-4xl">
+                Welcome to Rogue
+              </h2>
+              <p className="mt-3 max-w-2xl text-slate-400">
+                A practical workspace for understanding team challenges and testing thoughtful interventions.
+              </p>
+            </div>
+
+            <button className="rounded-xl bg-emerald-500 px-5 py-3 font-semibold text-slate-950 transition hover:bg-emerald-400">
+              Start an Experiment
+            </button>
+          </header>
+
+          <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+            {[
+              ["5", "Team challenges"],
+              ["0", "Active experiments"],
+              ["0", "Teams"],
+              ["0", "Ready for review"],
+            ].map(([value, label]) => (
+              <article
+                key={label}
+                className="rounded-2xl border border-slate-800 bg-slate-900 p-5 shadow-sm"
+              >
+                <p className="text-3xl font-bold">{value}</p>
+                <p className="mt-2 text-sm text-slate-400">{label}</p>
+              </article>
+            ))}
+          </div>
+
+          <section className="mt-10">
+            <div className="mb-5 flex items-end justify-between gap-4">
+              <div>
+                <p className="text-sm font-medium text-emerald-400">
+                  Quest Board
+                </p>
+                <h3 className="mt-1 text-2xl font-bold">Explore team challenges</h3>
+              </div>
+              <button className="text-sm font-semibold text-emerald-400 hover:text-emerald-300">
+                View all
+              </button>
+            </div>
+
+            <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+              {challenges.map((challenge) => (
+                <article
+                  key={challenge.title}
+                  className="rounded-2xl border border-slate-800 bg-slate-900 p-6 transition hover:-translate-y-1 hover:border-emerald-500/50"
+                >
+                  <span className="rounded-full bg-slate-800 px-3 py-1 text-xs font-semibold text-slate-300">
+                    {challenge.tag}
+                  </span>
+                  <h4 className="mt-5 text-xl font-bold">{challenge.title}</h4>
+                  <p className="mt-3 leading-7 text-slate-400">
+                    {challenge.summary}
+                  </p>
+                  <button className="mt-6 text-sm font-semibold text-emerald-400 hover:text-emerald-300">
+                    Investigate challenge →
+                  </button>
+                </article>
+              ))}
+            </div>
+          </section>
+
+          <section className="mt-10 rounded-2xl border border-dashed border-slate-700 bg-slate-900/50 p-8 text-center">
+            <p className="text-sm font-semibold uppercase tracking-wider text-slate-500">
+              Experiments
+            </p>
+            <h3 className="mt-3 text-xl font-bold">No active experiments yet</h3>
+            <p className="mx-auto mt-2 max-w-xl text-slate-400">
+              Choose a team challenge, select an intervention, and record what you expect to change.
+            </p>
+          </section>
+        </section>
+      </div>
+    </main>
   );
 }
