@@ -1,27 +1,55 @@
-﻿const challenges = [
+const challenges = [
   {
     title: "Repeated Sprint Spillover",
+    slug: "repeated-sprint-spillover",
     summary: "Planned work repeatedly remains unfinished at the end of a sprint.",
     tag: "Delivery",
   },
   {
     title: "Ineffective Backlog Refinement",
+    slug: "ineffective-backlog-refinement",
     summary: "Work enters delivery without enough shared understanding or clarity.",
     tag: "Planning",
   },
   {
     title: "Unclear Priorities",
+    slug: "unclear-priorities",
     summary: "The team receives competing signals about what matters most.",
     tag: "Product",
   },
 ];
 
 const navigation = [
-  { name: "Dashboard", description: "Your coaching overview" },
-  { name: "Quest Board", description: "Team challenges" },
-  { name: "Armory", description: "Interventions and workshops" },
-  { name: "Experiments", description: "Track improvement attempts" },
-  { name: "Teams", description: "Team workspaces" },
+  {
+    name: "Dashboard",
+    description: "Your coaching overview",
+    href: "/",
+    active: true,
+  },
+  {
+    name: "Quest Board",
+    description: "Team challenges",
+    href: "/challenges",
+    active: false,
+  },
+  {
+    name: "Armory",
+    description: "Interventions and workshops",
+    href: "/interventions/reduce-sprint-scope",
+    active: false,
+  },
+  {
+    name: "Experiments",
+    description: "Track improvement attempts",
+    href: "/experiments/new",
+    active: false,
+  },
+  {
+    name: "Teams",
+    description: "Team workspaces",
+    href: "#teams-coming-soon",
+    active: false,
+  },
 ];
 
 export default function Home() {
@@ -40,11 +68,12 @@ export default function Home() {
           </div>
 
           <nav className="space-y-2">
-            {navigation.map((item, index) => (
-              <button
+            {navigation.map((item) => (
+              <a
                 key={item.name}
-                className={`w-full rounded-xl px-4 py-3 text-left transition ${
-                  index === 0
+                href={item.href}
+                className={`block w-full rounded-xl px-4 py-3 text-left transition ${
+                  item.active
                     ? "bg-emerald-500/15 text-emerald-300"
                     : "text-slate-300 hover:bg-slate-800"
                 }`}
@@ -53,7 +82,7 @@ export default function Home() {
                 <span className="mt-1 block text-xs text-slate-500">
                   {item.description}
                 </span>
-              </button>
+              </a>
             ))}
           </nav>
         </aside>
@@ -70,9 +99,12 @@ export default function Home() {
               </p>
             </div>
 
-            <button className="rounded-xl bg-emerald-500 px-5 py-3 font-semibold text-slate-950 transition hover:bg-emerald-400">
+            <a
+              href="/challenges"
+              className="rounded-xl bg-emerald-500 px-5 py-3 text-center font-semibold text-slate-950 transition hover:bg-emerald-400"
+            >
               Start an Experiment
-            </button>
+            </a>
           </header>
 
           <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
@@ -100,15 +132,18 @@ export default function Home() {
                 </p>
                 <h3 className="mt-1 text-2xl font-bold">Explore team challenges</h3>
               </div>
-              <button className="text-sm font-semibold text-emerald-400 hover:text-emerald-300">
+              <a
+                href="/challenges"
+                className="text-sm font-semibold text-emerald-400 hover:text-emerald-300"
+              >
                 View all
-              </button>
+              </a>
             </div>
 
             <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
               {challenges.map((challenge) => (
                 <article
-                  key={challenge.title}
+                  key={challenge.slug}
                   className="rounded-2xl border border-slate-800 bg-slate-900 p-6 transition hover:-translate-y-1 hover:border-emerald-500/50"
                 >
                   <span className="rounded-full bg-slate-800 px-3 py-1 text-xs font-semibold text-slate-300">
@@ -118,15 +153,21 @@ export default function Home() {
                   <p className="mt-3 leading-7 text-slate-400">
                     {challenge.summary}
                   </p>
-                  <button className="mt-6 text-sm font-semibold text-emerald-400 hover:text-emerald-300">
+                  <a
+                    href={`/challenges/${challenge.slug}`}
+                    className="mt-6 inline-block text-sm font-semibold text-emerald-400 hover:text-emerald-300"
+                  >
                     Investigate challenge →
-                  </button>
+                  </a>
                 </article>
               ))}
             </div>
           </section>
 
-          <section className="mt-10 rounded-2xl border border-dashed border-slate-700 bg-slate-900/50 p-8 text-center">
+          <section
+            id="teams-coming-soon"
+            className="mt-10 rounded-2xl border border-dashed border-slate-700 bg-slate-900/50 p-8 text-center"
+          >
             <p className="text-sm font-semibold uppercase tracking-wider text-slate-500">
               Experiments
             </p>
@@ -134,6 +175,12 @@ export default function Home() {
             <p className="mx-auto mt-2 max-w-xl text-slate-400">
               Choose a team challenge, select an intervention, and record what you expect to change.
             </p>
+            <a
+              href="/challenges"
+              className="mt-5 inline-block text-sm font-semibold text-emerald-400 hover:text-emerald-300"
+            >
+              Choose a challenge →
+            </a>
           </section>
         </section>
       </div>
